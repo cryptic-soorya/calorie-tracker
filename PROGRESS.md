@@ -5,23 +5,23 @@
 > Legend: `[ ]` todo · `[~]` in progress / partly done · `[x]` done and builds · `[!]` blocked (say why in Known issues)
 
 **Current phase:** 0 — Setup
-**Next task:** 0.1
+**Next task:** 0.3 (pick Personal Team in Xcode), then 0.5
 **Last on-phone build:** —
 **Build expires:** —
 
 ---
 
 ## Phase 0 — Setup (by hand)
-- [ ] 0.1 Create Xcode project (SwiftUI + SwiftData + Swift Testing)
-- [ ] 0.2 Bundle ID `com.soorya.surplus` (locked forever)
+- [x] 0.1 Create Xcode project (SwiftUI + SwiftData + Swift Testing)
+- [x] 0.2 Bundle ID `com.soorya.surplus` (locked forever)
 - [ ] 0.3 Personal Team signing, automatic
-- [ ] 0.4 Deployment target iOS 27.0
+- [x] 0.4 Deployment target iOS 27.0
 - [ ] 0.5 Developer Mode on, first run on the iPhone, profile trusted
 - [ ] 0.6 `git init` + `.gitignore`
 - [ ] 0.7 Gemini API key from AI Studio (kept out of git)
 - [ ] 0.8 INDB Excel downloaded into `tools/`
 - [ ] 0.9 Space Grotesk + Inter fonts in `Resources/Fonts/` + `UIAppFonts`
-- [ ] 0.10 PRD / PLAN / CLAUDE / PROGRESS in repo root
+- [x] 0.10 PRD / PLAN / CLAUDE / PROGRESS in repo root
 
 ## Phase 1 — Foundation and manual logging
 - [ ] 1.1 DesignSystem: Theme tokens, Typography, RingView, GlassCard, StaggeredAppear, Haptics
@@ -112,7 +112,8 @@
 | 2026-12-14 | App renamed Thali → **Surplus**, bundle ID `com.soorya.surplus` | Fits gain-mode goal; done before the Xcode project existed, so nothing to migrate |
 
 ## Known issues / blockers
-- (none yet)
+- 0.3: project has automatic signing but **no Team selected** — pick your Personal Team in Xcode (Surplus target → Signing & Capabilities) before running on the phone.
+- Project file was hand-written (no generator available) at Soorya's request; if Xcode shows any oddity on open, tell Claude.
 
 ## Rebuild log
 | Date | Built from commit | Notes |
@@ -121,4 +122,5 @@
 
 ## Session log
 <!-- newest first: YYYY-MM-DD · task ID · what changed · files touched -->
+2026-12-14 · 0.1, 0.2, 0.4, 0.10 · Created Surplus.xcodeproj (SwiftUI, Swift 6, iOS 27.0, bundle ID com.soorya.surplus, Swift Testing target, synchronized folders), placeholder screen + smoke test; simulator build + test pass · Surplus.xcodeproj/, Surplus/, SurplusTests/, CLAUDE.md (simulator name)
 2026-12-14 · pre-0.1 · Renamed app Thali → Surplus (bundle ID `com.soorya.surplus`, folder `Surplus/`, `SurplusApp`); no Xcode project existed yet · CLAUDE.md, PRD.md, PLAN.md, PROGRESS.md

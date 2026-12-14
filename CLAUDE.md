@@ -58,7 +58,7 @@ Spec: `PRD.md`. Roadmap and tasks: `PLAN.md`. Status: `PROGRESS.md`. Read all th
 
 ## Build and check
 - Compile check (simulator, no signing):
-  `xcodebuild -project Surplus.xcodeproj -scheme Surplus -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max' build`
+  `xcodebuild -project Surplus.xcodeproj -scheme Surplus -destination 'platform=iOS Simulator,name=iPhone 18 Pro Max' build`
   (If that simulator name doesn't exist, run `xcrun simctl list devices available` and pick an iPhone.)
 - Tests: same command with `test`.
 - The camera doesn't work in the Simulator: use PhotosPicker with images from `tools/sample-photos/`.
