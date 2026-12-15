@@ -4,8 +4,8 @@
 > Task IDs = `Phase.Task` from `PLAN.md` (e.g. `2.6` = Phase 2, task 6). Feature IDs (F2, W1, G8…) refer to `PRD.md`.
 > Legend: `[ ]` todo · `[~]` in progress / partly done · `[x]` done and builds · `[!]` blocked (say why in Known issues)
 
-**Current phase:** 0 — Setup
-**Next task:** 0.3 (pick Personal Team in Xcode), then 0.5
+**Current phase:** 1 — Foundation (Phase 0 manual items 0.3, 0.5–0.9 still open)
+**Next task:** 1.4 (and your Phase 0 leftovers: 0.3, 0.5–0.9)
 **Last on-phone build:** —
 **Build expires:** —
 
@@ -24,9 +24,9 @@
 - [x] 0.10 PRD / PLAN / CLAUDE / PROGRESS in repo root
 
 ## Phase 1 — Foundation and manual logging
-- [ ] 1.1 DesignSystem: Theme tokens, Typography, RingView, GlassCard, StaggeredAppear, Haptics
-- [ ] 1.2 SwiftData models + ModelContainer
-- [ ] 1.3 GoalCalculator + tests
+- [x] 1.1 DesignSystem: Theme tokens, Typography, RingView, GlassCard, StaggeredAppear, Haptics
+- [x] 1.2 SwiftData models + ModelContainer
+- [x] 1.3 GoalCalculator + tests
 - [ ] 1.4 Onboarding (3 screens)
 - [ ] 1.5 RootTabView (glass tab bar, 5 slots)
 - [ ] 1.6 TodayView (rings, remaining, meals, empty states)
@@ -109,10 +109,13 @@
 | 2026-12-14 | Red (#FF5A5F) only for real misses (after day close / past days); pace tick during the day | Red at noon would be noise; keeps red meaningful |
 | 2026-12-14 | Water logging is P0 | Needed daily from day one |
 | 2026-12-14 | Local notifications only, no push | Personal Team can't sign push; all reminders are computed on the phone anyway |
+| 2026-12-14 | `Supplement.colorName` → `symbolName`; `FoodItem` gained `sortIndex` + `assumptions`; no `DayLog` model | Monochrome UI has no hues; SwiftData arrays are unordered; day totals are computed |
 | 2026-12-14 | App renamed Thali → **Surplus**, bundle ID `com.soorya.surplus` | Fits gain-mode goal; done before the Xcode project existed, so nothing to migrate |
 
 ## Known issues / blockers
 - 0.3: project has automatic signing but **no Team selected** — pick your Personal Team in Xcode (Surplus target → Signing & Capabilities) before running on the phone.
+- Typography uses `SpaceGrotesk-SemiBold` / `Inter-Regular` PostScript names; falls back to system font until 0.9 fonts are added. Check names in Font Book then.
+- `.gitignore` lists only the 4 docs — add `xcuserdata/`, `DerivedData/`, `*.xcuserstate`, `Secrets.xcconfig`.
 - Project file was hand-written (no generator available) at Soorya's request; if Xcode shows any oddity on open, tell Claude.
 
 ## Rebuild log
@@ -122,5 +125,8 @@
 
 ## Session log
 <!-- newest first: YYYY-MM-DD · task ID · what changed · files touched -->
+2026-12-15 · 1.3 · GoalCalculator (Mifflin-St Jeor, activity factor, ±pace surplus, protein g/kg, 25% fat, carbs fill, water W4) + 8 tests; build + tests pass · Surplus/Services/GoalCalculator.swift, SurplusTests/GoalCalculatorTests.swift
+2026-12-14 · 1.2 · 11 SwiftData models, SurplusSchema (container factory), container wired into SurplusApp, 3 model tests; build + tests pass · Surplus/Models/*, Surplus/App/SurplusApp.swift, SurplusTests/ModelsTests.swift
+2026-12-14 · 1.1 · DesignSystem: Theme tokens, Typography, CountUpText, RingView, GlassCard, StaggeredAppear, Haptics; placeholder screen now showcases them; build passes · Surplus/DesignSystem/*, Surplus/App/PlaceholderView.swift
 2026-12-14 · 0.1, 0.2, 0.4, 0.10 · Created Surplus.xcodeproj (SwiftUI, Swift 6, iOS 27.0, bundle ID com.soorya.surplus, Swift Testing target, synchronized folders), placeholder screen + smoke test; simulator build + test pass · Surplus.xcodeproj/, Surplus/, SurplusTests/, CLAUDE.md (simulator name)
 2026-12-14 · pre-0.1 · Renamed app Thali → Surplus (bundle ID `com.soorya.surplus`, folder `Surplus/`, `SurplusApp`); no Xcode project existed yet · CLAUDE.md, PRD.md, PLAN.md, PROGRESS.md
