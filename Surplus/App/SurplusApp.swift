@@ -16,7 +16,7 @@ struct SurplusApp: App {
 
     var body: some Scene {
         WindowGroup {
-            PlaceholderView()
+            AppRootView()
         }
         .modelContainer(container)
     }

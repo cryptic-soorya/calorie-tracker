@@ -4,8 +4,8 @@
 > Task IDs = `Phase.Task` from `PLAN.md` (e.g. `2.6` = Phase 2, task 6). Feature IDs (F2, W1, G8…) refer to `PRD.md`.
 > Legend: `[ ]` todo · `[~]` in progress / partly done · `[x]` done and builds · `[!]` blocked (say why in Known issues)
 
-**Current phase:** 1 — Foundation (Phase 0 manual items 0.3, 0.5–0.9 still open)
-**Next task:** 1.4 (and your Phase 0 leftovers: 0.3, 0.5–0.9)
+**Current phase:** 1 — Foundation (Phase 0 manual items 0.3, 0.5, 0.7–0.9 still open)
+**Next task:** 1.7 (and your Phase 0 leftovers: 0.3, 0.5, 0.7–0.9)
 **Last on-phone build:** —
 **Build expires:** —
 
@@ -17,7 +17,7 @@
 - [ ] 0.3 Personal Team signing, automatic
 - [x] 0.4 Deployment target iOS 27.0
 - [ ] 0.5 Developer Mode on, first run on the iPhone, profile trusted
-- [ ] 0.6 `git init` + `.gitignore`
+- [x] 0.6 `git init` + `.gitignore`
 - [ ] 0.7 Gemini API key from AI Studio (kept out of git)
 - [ ] 0.8 INDB Excel downloaded into `tools/`
 - [ ] 0.9 Space Grotesk + Inter fonts in `Resources/Fonts/` + `UIAppFonts`
@@ -27,9 +27,9 @@
 - [x] 1.1 DesignSystem: Theme tokens, Typography, RingView, GlassCard, StaggeredAppear, Haptics
 - [x] 1.2 SwiftData models + ModelContainer
 - [x] 1.3 GoalCalculator + tests
-- [ ] 1.4 Onboarding (3 screens)
-- [ ] 1.5 RootTabView (glass tab bar, 5 slots)
-- [ ] 1.6 TodayView (rings, remaining, meals, empty states)
+- [x] 1.4 Onboarding (3 screens)
+- [x] 1.5 RootTabView (glass tab bar, 5 slots)
+- [x] 1.6 TodayView (rings, remaining, meals, empty states)
 - [ ] 1.7 Manual add / edit / delete / move items
 - [ ] 1.8 PortionUnits (Indian units → grams)
 - [ ] 1.9 Weight logging
@@ -115,7 +115,7 @@
 ## Known issues / blockers
 - 0.3: project has automatic signing but **no Team selected** — pick your Personal Team in Xcode (Surplus target → Signing & Capabilities) before running on the phone.
 - Typography uses `SpaceGrotesk-SemiBold` / `Inter-Regular` PostScript names; falls back to system font until 0.9 fonts are added. Check names in Font Book then.
-- `.gitignore` lists only the 4 docs — add `xcuserdata/`, `DerivedData/`, `*.xcuserstate`, `Secrets.xcconfig`.
+- Today has no fibre bar (the mockup shows one): `Goal` stores no fibre target. Adding one is a small model change if wanted.
 - Project file was hand-written (no generator available) at Soorya's request; if Xcode shows any oddity on open, tell Claude.
 
 ## Rebuild log
@@ -125,6 +125,9 @@
 
 ## Session log
 <!-- newest first: YYYY-MM-DD · task ID · what changed · files touched -->
+2026-12-22 · 1.6 (+0.6) · TodayView: double calorie/protein ring, to-go, carbs/fat bars, meal cards, empty state, refreshes on new day; DaySummary + 3 tests; removed the old PlaceholderView; .gitignore gained Xcode + .DS_Store entries; build + tests pass, layout checked in simulator screenshots (not on a phone) · Surplus/Features/Today/*, Surplus/Services/DaySummary.swift, Surplus/App/{RootTabView,PlaceholderView}.swift, SurplusTests/DaySummaryTests.swift, .gitignore
+2026-12-15 · 1.5 · RootTabView with floating Liquid Glass bar (Today/Coach/Progress/Stack + raised white camera button with 2.4 s halo); placeholder tabs + camera sheet; AppRootView now shows RootTabView; build + tests pass (not yet checked by eye) · Surplus/App/{AppTab,CameraButton,FloatingTabBar,TabPlaceholderView,RootTabView,AppRootView}.swift
+2026-12-15 · 1.4 · Onboarding (body → goal → editable targets) creating UserProfile + Goal + first WeightEntry; AppRootView gate on @Query<UserProfile>; StepperRow + PrimaryButtonStyle in DesignSystem; 4 tests; build + tests pass (not yet checked by eye on a device/simulator) · Surplus/Features/Onboarding/*, Surplus/App/AppRootView.swift, Surplus/App/SurplusApp.swift, Surplus/DesignSystem/StepperRow.swift, Surplus/DesignSystem/PrimaryButtonStyle.swift, SurplusTests/OnboardingViewModelTests.swift
 2026-12-15 · 1.3 · GoalCalculator (Mifflin-St Jeor, activity factor, ±pace surplus, protein g/kg, 25% fat, carbs fill, water W4) + 8 tests; build + tests pass · Surplus/Services/GoalCalculator.swift, SurplusTests/GoalCalculatorTests.swift
 2026-12-14 · 1.2 · 11 SwiftData models, SurplusSchema (container factory), container wired into SurplusApp, 3 model tests; build + tests pass · Surplus/Models/*, Surplus/App/SurplusApp.swift, SurplusTests/ModelsTests.swift
 2026-12-14 · 1.1 · DesignSystem: Theme tokens, Typography, CountUpText, RingView, GlassCard, StaggeredAppear, Haptics; placeholder screen now showcases them; build passes · Surplus/DesignSystem/*, Surplus/App/PlaceholderView.swift

@@ -2,3 +2,12 @@
 /CLAUDE.md
 /PROGRESS.md
 /PRD.md
+
+# Xcode
+xcuserdata/
+DerivedData/
+*.xcuserstate
+Secrets.xcconfig
+
+# macOS
+.DS_Store
