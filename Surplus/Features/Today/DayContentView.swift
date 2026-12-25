@@ -6,6 +6,7 @@ struct DayContentView: View {
     private let day: Date
     @Query private var meals: [MealEntry]
     @Query private var goals: [Goal]
+    @State private var editing: ItemEditorSheet.Target?
 
     init(day: Date) {
         self.day = day
@@ -20,21 +21,40 @@ struct DayContentView: View {
         CalorieCard(summary: summary)
             .staggeredAppear(index: 1)
 
-        Text("Meals")
-            .font(Typography.cardTitle)
-            .foregroundStyle(Theme.textPrimary)
-            .accessibilityAddTraits(.isHeader)
-            .padding(.top, 4)
+        WaterCard(day: day, target: summary.goal?.waterMl ?? 3000)
             .staggeredAppear(index: 2)
 
+        mealsHeader
+            .staggeredAppear(index: 3)
+
         if summary.meals.isEmpty {
-            emptyState.staggeredAppear(index: 3)
+            emptyState.staggeredAppear(index: 4)
         } else {
             ForEach(Array(summary.meals.enumerated()), id: \.element.id) { index, meal in
-                MealCard(meal: meal)
-                    .staggeredAppear(index: 3 + index)
+                MealCard(meal: meal) { editing = .edit($0) }
+                    .staggeredAppear(index: 4 + index)
             }
         }
+    }
+
+    private var mealsHeader: some View {
+        HStack {
+            Text("Meals")
+                .font(Typography.cardTitle)
+                .foregroundStyle(Theme.textPrimary)
+                .accessibilityAddTraits(.isHeader)
+            Spacer()
+            Button("Add food", systemImage: "plus") { editing = .new }
+                .font(Typography.body)
+                .foregroundStyle(Theme.textPrimary)
+                .padding(.horizontal, 14)
+                .frame(minHeight: 44)
+                .background(Theme.line, in: Capsule())
+                .buttonStyle(.plain)
+        }
+        .padding(.top, 4)
+        // Attached here because the header is always present, whatever the meals do.
+        .sheet(item: $editing) { ItemEditorSheet(target: $0) }
     }
 
     private var emptyState: some View {

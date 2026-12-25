@@ -10,7 +10,7 @@ struct RootTabView: View {
             switch selection {
             case .today: TodayView()
             case .coach: TabPlaceholderView(title: "Coach", note: "Ask Surplus anything about your food. Arrives in Phase 4.")
-            case .progress: TabPlaceholderView(title: "Progress", note: "Charts and streaks. Arrives in Phase 7.")
+            case .progress: ProgressTabView()
             case .stack: TabPlaceholderView(title: "Stack", note: "Supplements and reminders. Arrives in Phase 3.")
             }
         }

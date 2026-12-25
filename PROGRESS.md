@@ -5,7 +5,7 @@
 > Legend: `[ ]` todo · `[~]` in progress / partly done · `[x]` done and builds · `[!]` blocked (say why in Known issues)
 
 **Current phase:** 1 — Foundation (Phase 0 manual items 0.3, 0.5, 0.7–0.9 still open)
-**Next task:** 1.7 (and your Phase 0 leftovers: 0.3, 0.5, 0.7–0.9)
+**Next task:** 1.11 (and your Phase 0 leftovers: 0.3, 0.5, 0.7–0.9)
 **Last on-phone build:** —
 **Build expires:** —
 
@@ -30,10 +30,10 @@
 - [x] 1.4 Onboarding (3 screens)
 - [x] 1.5 RootTabView (glass tab bar, 5 slots)
 - [x] 1.6 TodayView (rings, remaining, meals, empty states)
-- [ ] 1.7 Manual add / edit / delete / move items
-- [ ] 1.8 PortionUnits (Indian units → grams)
-- [ ] 1.9 Weight logging
-- [ ] 1.10 Water card (W1, W2, W4)
+- [x] 1.7 Manual add / edit / delete / move items
+- [x] 1.8 PortionUnits (Indian units → grams)
+- [x] 1.9 Weight logging
+- [x] 1.10 Water card (W1, W2, W4)
 - [ ] 1.11 GoalStatusEvaluator + PaceTick + miss red (G8) + tests
 - [ ] ✅ Exit check: installed on phone, manual logging works
 
@@ -113,6 +113,10 @@
 | 2026-12-14 | App renamed Thali → **Surplus**, bundle ID `com.soorya.surplus` | Fits gain-mode goal; done before the Xcode project existed, so nothing to migrate |
 
 ## Known issues / blockers
+- 1.10: the water card has not been seen or tapped by hand yet (build + logic tests only). The +500 ml training-day bonus (W4) is not applied: the app has no way to mark a training day. The target can only be set during onboarding.
+- 1.9: the weight screens have not been tried by hand yet (build + logic tests only). Logging a new weight does not recalculate calorie, protein or water targets.
+- 1.7: the editor has not been tried by hand yet (build + logic tests only). Changing the weight does not rescale calories/macros; per-unit scaling can build on 1.8.
+- 1.8: unit weights are estimates, not yet checked against a kitchen scale. No unit picker in the UI yet (planned with the ReviewSheet, 2.6). The `cookingFat` setting is not editable yet (planned with the ReviewSheet, 2.6).
 - 0.3: project has automatic signing but **no Team selected** — pick your Personal Team in Xcode (Surplus target → Signing & Capabilities) before running on the phone.
 - Typography uses `SpaceGrotesk-SemiBold` / `Inter-Regular` PostScript names; falls back to system font until 0.9 fonts are added. Check names in Font Book then.
 - Today has no fibre bar (the mockup shows one): `Goal` stores no fibre target. Adding one is a small model change if wanted.
@@ -125,6 +129,10 @@
 
 ## Session log
 <!-- newest first: YYYY-MM-DD · task ID · what changed · files touched -->
+2026-12-25 · 1.10 · Water card on Today (W1, W2, W4 target): one segment per 250 ml of target, +250 / +500 / undo, haptic; 4 tests; build + tests pass · Surplus/Services/WaterStore.swift, Surplus/Features/Today/{WaterCard,DayContentView}.swift, SurplusTests/WaterStoreTests.swift
+2026-12-25 · 1.9 · Weight logging (G4) on the Progress tab: list with change since previous weigh-in, add/edit/delete sheet, one entry per day; 5 tests; build + tests pass · Surplus/Services/WeightStore.swift, Surplus/Features/Progress/{ProgressTabView,WeightRow,WeightSheet}.swift, Surplus/App/RootTabView.swift, SurplusTests/WeightStoreTests.swift
+2026-12-23 · 1.8 · PortionUnits: 11 units → grams with per-food overrides matched on the dish name's last word (F5); tests; build + tests pass · Surplus/Services/Nutrition/PortionUnits.swift, SurplusTests/PortionUnitsTests.swift
+2026-12-22 · 1.7 · Manual food editing: "Add food" button, tappable food rows in meal cards, editor sheet (name, portion, macros, weight, meal picker, delete); MealStore handles add/move/delete and removes empty meals; 6 tests; build + tests pass (UI not yet tried by hand) · Surplus/Services/{MealStore,ItemDraft}.swift, Surplus/Features/Today/{ItemEditorSheet,MealCard,DayContentView}.swift, SurplusTests/MealStoreTests.swift
 2026-12-22 · 1.6 (+0.6) · TodayView: double calorie/protein ring, to-go, carbs/fat bars, meal cards, empty state, refreshes on new day; DaySummary + 3 tests; removed the old PlaceholderView; .gitignore gained Xcode + .DS_Store entries; build + tests pass, layout checked in simulator screenshots (not on a phone) · Surplus/Features/Today/*, Surplus/Services/DaySummary.swift, Surplus/App/{RootTabView,PlaceholderView}.swift, SurplusTests/DaySummaryTests.swift, .gitignore
 2026-12-15 · 1.5 · RootTabView with floating Liquid Glass bar (Today/Coach/Progress/Stack + raised white camera button with 2.4 s halo); placeholder tabs + camera sheet; AppRootView now shows RootTabView; build + tests pass (not yet checked by eye) · Surplus/App/{AppTab,CameraButton,FloatingTabBar,TabPlaceholderView,RootTabView,AppRootView}.swift
 2026-12-15 · 1.4 · Onboarding (body → goal → editable targets) creating UserProfile + Goal + first WeightEntry; AppRootView gate on @Query<UserProfile>; StepperRow + PrimaryButtonStyle in DesignSystem; 4 tests; build + tests pass (not yet checked by eye on a device/simulator) · Surplus/Features/Onboarding/*, Surplus/App/AppRootView.swift, Surplus/App/SurplusApp.swift, Surplus/DesignSystem/StepperRow.swift, Surplus/DesignSystem/PrimaryButtonStyle.swift, SurplusTests/OnboardingViewModelTests.swift
